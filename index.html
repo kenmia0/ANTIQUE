@@ -5851,7 +5851,7 @@
             <div class="rc-ribbon-sub tabular">
               <span>Clienti <strong id="custCounterBadge">0/4</strong></span>
               <span>·</span>
-              <span>Tempo <strong id="shopTimerDisplay">15:00</strong></span>
+              <span>Tempo <strong id="shopTimerDisplay">05:00</strong></span>
               <button type="button" class="guide-mini-btn" id="btnShopGuide" title="Guida negozio e puzza di Zolfo" style="width:18px;height:18px;font-size:10px;">?</button>
             </div>
           </div>
@@ -6038,7 +6038,7 @@
             <span>·</span>
             <span>Bilancia sulla linea verde per una maledizione Pulita e discreta</span>
           </div>
-          <span class="tabular">Volatile aumenta valore ma alza il sospetto (+26)</span>
+          <span class="tabular">Volatile: +10 Monete, +20% Anime extra alla vendita (+26 Sospetto)</span>
         </div>
       </section>
     </main>
@@ -6452,7 +6452,8 @@
         const week = Math.max(1, Math.ceil(day / COLLECTOR_PERIOD));
         if (week === 1) return COLLECTOR_BASE_SOULS;                       // 100% Week 1 (10 souls)
         if (week === 2) return Math.round(COLLECTOR_BASE_SOULS * 2.5);     // 250% Week 2 (25 souls)
-        return Math.round(COLLECTOR_BASE_SOULS * (2.5 + (week - 2) * 1.5));
+        if (week === 3) return COLLECTOR_BASE_SOULS * 5;                   // 500% Week 3 (50 souls)
+        return Math.round(COLLECTOR_BASE_SOULS * (5 + (week - 3) * 2.5));
       }
       function getMaxCustomersToday() {
         return CUSTOMERS_PER_DAY + (state && state.upgrades ? (state.upgrades.insegna_neon || 0) : 0);
@@ -6520,26 +6521,26 @@
       const SECTION_TIPS = {
         map: {
           kicker: 'Guida · Esplorazione',
-          title: 'Esplorare i Quartieri',
-          body: 'Lancia il <strong>D20</strong> per pescare carte movimento (min. 3). Muoviti con <strong>WASD/Frecce</strong>, gioca carte con <strong>1–9 / E / Click</strong> e apri le caselle <strong>X</strong> con <strong>R</strong> o <strong>X</strong>. Recupera <strong>3 reliquie Leggendarie</strong>!',
-          zolfo: '<strong>Puzza di Zolfo:</strong> l’aura occulta che ti porti addosso finché trasporti oggetti maledetti o leggendari. Più zolfo accumuli, più aumentano sospetto dei clienti e attenzione della polizia.'
+          title: 'Esplorare i Quartieri con Oz',
+          body: 'Lancia il <strong>D20</strong> per pescare carte movimento (min. 3). Muoviti con <strong>WASD/Frecce</strong>, gioca carte con <strong>1–9 / E / Click</strong> e apri/raccogli le carte sulle <strong>X</strong> con <strong>X</strong> o <strong>R</strong>. Recupera i <strong>3 Leggendari</strong>!',
+          zolfo: '<strong>Puzza di Zolfo:</strong> l’aura occulta che Oz porta con sé finché trasporta oggetti maledetti o leggendari. Più zolfo accumuli, più aumentano sospetto dei clienti e attenzione della polizia.'
         },
         shop: {
-          kicker: 'Guida · Negozio',
+          kicker: 'Guida · Negozio di Oz',
           title: 'Tratta al Bancone e Guarda l’Orologio',
-          body: 'Servi <strong>4 clienti al giorno</strong> (di più con gli upgrade). Ognuno ha <strong>60 secondi di pazienza</strong>. Clicca una reliquia sugli scaffali per proporla e usa il <strong>Monocolo</strong> per scoprire il peccato segreto (Anima Pura ×3 se coincide!).',
-          zolfo: '<strong>Puzza di Zolfo:</strong> indica quanto il cliente si insospettisce. Se supera la sua pazienza (o spingi una maledizione Volatile), fiuta lo zolfo, straccia il contratto e chiama la polizia!'
+          body: 'Servi <strong>4 clienti al giorno</strong> (60s di pazienza ciascuno). Usa il <strong>Monocolo</strong> per rivelare il peccato segreto (Anima Pura ×3 se coincide!). Manca l’oggetto? Avvia una <strong>Spedizione d’Emergenza (1D6)</strong> consumando 1 slot cliente.',
+          zolfo: '<strong>Puzza di Zolfo:</strong> indica quanto il cliente si insospettisce. Se supera la sua Disperazione (o spingi una maledizione Volatile), fiuta lo zolfo, straccia il contratto e fugge chiamando la polizia!'
         },
         alchemy: {
           kicker: 'Guida · Il Laboratorio',
           title: 'Bilancia dei Peccati (Anteprima Reversibile)',
-          body: 'Posa un <strong>Peso del Peccato</strong>, poi collega <strong>Sigilli</strong> (Mana) o <strong>Reagenti</strong>. Riclicca per togliere o usa <strong>Indietro</strong>: non spendi nulla finché non premi <strong>Applica</strong>. Linea verde = Pulita; sinistra = Volatile.',
-          zolfo: '<strong>Puzza di Zolfo:</strong> le maledizioni <strong>Volatili</strong> sfrigolano d’inchiostro rovente: rendono più monete e anime, ma puzzano di zolfo (+26 Sospetto al bancone).'
+          body: 'Posa un <strong>Peso del Peccato</strong>, poi collega <strong>Sigilli</strong> (Mana) o <strong>Reagenti</strong>. Riclicca per togliere o usa <strong>Indietro</strong>: non spendi nulla finché non premi <strong>Applica</strong>. Linea verde = Pulita; oltre = Volatile.',
+          zolfo: '<strong>Puzza di Zolfo:</strong> le maledizioni <strong>Volatili</strong> sfrigolano d’inchiostro rovente: danno <strong>+10 Monete</strong> e <strong>+20% Anime</strong> extra alla vendita, ma puzzano di zolfo (+26 Sospetto).'
         },
         market: {
           kicker: 'Guida · Viandante del Bayou',
           title: 'Upgrade Permanenti Serali',
-          body: 'Il Viandante arriva ogni sera dopo la chiusura e accetta <strong>solo Monete</strong>. Spendile <strong>prima della tassa del 15%</strong> (ogni 3 giorni)! Le <strong>Anime</strong> servono solo per <em>Il Collettore</em> ogni 7 giorni.',
+          body: 'Il Viandante arriva ogni sera dopo la chiusura e accetta <strong>solo Monete</strong>. Spendile <strong>prima della tassa del 15%</strong> (ogni 3 giorni)! Le <strong>Anime</strong> servono solo per <em>Il Collettore</em> ogni Domenica (7g: 100% / 250% / 500%).',
           zolfo: '<strong>Puzza di Zolfo:</strong> compra <em>Inchiostro Simpatico</em> e <em>Lente Runica</em> per mascherare lo zolfo delle clausole e leggere la pazienza dei clienti.'
         }
       };
@@ -7824,7 +7825,7 @@
         return { tiles, start, district };
       }
 
-      const SHOP_DAY_SECONDS = 15 * 60; // 15 minuti IRL per giornata di vendita
+      const SHOP_DAY_SECONDS = 5 * 60; // 5 minuti IRL per giornata di vendita
       let shopTimerInterval = null;
 
       function stopShopTimer() {
@@ -8052,6 +8053,8 @@
             history: []
           },
           pendingShopPref: null,
+          isEmergencyExpedition: false,
+          returnToShopAfterEmergency: false,
           endReason: ''
         };
         hideOnboardingTip();
@@ -8106,6 +8109,8 @@
         state.mapClearedBannerShown = false;
         state.huntItemId = targetId;
         state.huntItemName = targetName;
+        state.isEmergencyExpedition = false;
+        state.returnToShopAfterEmergency = false;
         state.mapTitle = chosenDistrict.name;
         state.statusText = targetId
           ? `${chosenDistrict.name}: cerca "${targetName}" sotto le X. Lancia il D20.`
@@ -8117,9 +8122,44 @@
         showMorningNewspaper();
       }
 
+      function startEmergencyExpedition(huntItemId, huntItemName, districtId) {
+        stopShopTimer();
+        const targetId = typeof huntItemId === 'string' ? huntItemId : null;
+        const targetDef = targetId ? ITEMS_DATA.find(x => x.id === targetId) : null;
+        const targetName = targetId ? (huntItemName || targetDef?.name || '') : '';
+        const chosenDistrict = districtId
+          ? getDistrictById(districtId)
+          : targetDef
+            ? getBestDistrictForItem(targetDef)
+            : DISTRICTS_DATA[state.day % DISTRICTS_DATA.length];
+        const mapData = generateMap(state.discoveryDeck, state.foundLegendaryIds, targetId, chosenDistrict.id);
+        state.customersServedToday += 1;
+        state.districtId = chosenDistrict.id;
+        state.phase = 'EXPLORE_ROLL';
+        state.isEmergencyExpedition = true;
+        state.returnToShopAfterEmergency = true;
+        state.tiles = mapData.tiles;
+        state.player = { r: mapData.start.r, c: mapData.start.c };
+        state.movementDeck = buildMovementDeck();
+        state.hand = [];
+        state.movesLeft = 0;
+        state.lastRoll = null;
+        state.revealedZones = [];
+        state.teleportActive = false;
+        state.mapClearedBannerShown = false;
+        state.huntItemId = targetId;
+        state.huntItemName = targetName;
+        state.mapTitle = `${chosenDistrict.name} (Emergenza 1D6)`;
+        state.statusText = `Spedizione d’Emergenza (−1 cliente): lancia 1D6 per cercare "${targetName || 'reliquie'}"!`;
+        state.shopResolved = false;
+        render();
+        showFloat('Emergenza: lancia 1D6!', 'legend');
+      }
+
       function openDistrictPickerModal(huntItemId, huntItemName, mode) {
         const isSwitch = mode === 'switch';
         const isInspect = mode === 'inspect';
+        const isEmergency = mode === 'emergency';
         const targetId = typeof huntItemId === 'string' ? huntItemId : null;
         const targetDef = targetId ? ITEMS_DATA.find(x => x.id === targetId) : null;
         const targetName = targetId ? (huntItemName || targetDef?.name || '') : '';
@@ -8170,17 +8210,23 @@
 
         const kicker = isInspect
           ? 'Atlante di New Orleans · Quartiere Attuale'
-          : isSwitch
-            ? 'Cambia quartiere prima di lanciare il D20'
-            : `Giorno ${state.day + 1} · Scegli la prossima spedizione`;
+          : isEmergency
+            ? 'Spedizione d’Emergenza · Tira 1D6 (−1 slot cliente)'
+            : isSwitch
+              ? 'Cambia quartiere prima di lanciare il D20'
+              : `Giorno ${state.day + 1} · Scegli la prossima spedizione`;
         const title = isInspect
           ? 'Quartieri di New Orleans'
-          : targetName
-            ? `Dove cercare "${targetName}"?`
-            : 'Scegli un quartiere da esplorare';
+          : isEmergency
+            ? `Spedizione Rapida per "${targetName || 'reliquie'}"`
+            : targetName
+              ? `Dove cercare "${targetName}"?`
+              : 'Scegli un quartiere da esplorare';
         const note = isInspect
           ? 'Hai già iniziato a muoverti in questo quartiere. Potrai cambiare zona nella prossima spedizione dal negozio.'
-          : 'Ogni quartiere concentra peccati, reliquie, Leggendari e bonus distinti sulla plancia 8×10.';
+          : isEmergency
+            ? 'Chiudi temporaneamente il negozio e tira <strong>1D6</strong> invece di 1D20 per una ricerca lampo. Consuma 1 cliente della giornata.'
+            : 'Ogni quartiere concentra peccati, reliquie, Leggendari e bonus distinti sulla plancia 8×10.';
 
         openModal(`
           <div class="modal-kicker legend">${kicker}</div>
@@ -8200,6 +8246,9 @@
               const pickedId = btn.getAttribute('data-district-pick');
               if (isSwitch) {
                 switchDistrictBeforeRoll(pickedId);
+              } else if (isEmergency) {
+                closeModal();
+                startEmergencyExpedition(targetId, targetName, pickedId);
               } else {
                 closeModal();
                 startNewExpedition(targetId, targetName, pickedId);
@@ -8428,15 +8477,17 @@
         el.btnD20.classList.add('rolling');
         el.btnRollAction.disabled = true;
 
+        const isEmerg = Boolean(state.isEmergencyExpedition);
+        const maxDie = isEmerg ? 6 : 20;
         let ticks = 0;
         const spinInterval = window.setInterval(() => {
-          el.d20Face.textContent = String(1 + Math.floor(Math.random() * 20));
+          el.d20Face.textContent = String(1 + Math.floor(Math.random() * maxDie));
           ticks++;
           if (ticks >= 7) {
             window.clearInterval(spinInterval);
-            const MIN_START_CARDS = (state.upgrades && state.upgrades.dado_truccato) ? 6 : 3;
+            const MIN_START_CARDS = isEmerg ? 1 : ((state.upgrades && state.upgrades.dado_truccato) ? 6 : 3);
             const reedBonus = hasActiveLegendary('leg_midnight_reed') ? 1 : 0;
-            const result = 1 + Math.floor(Math.random() * 20);
+            const result = 1 + Math.floor(Math.random() * maxDie);
             const drawCount = Math.max(MIN_START_CARDS, result) + reedBonus;
             state.lastRoll = result;
             const drawn = [];
@@ -8450,10 +8501,15 @@
             el.btnD20.classList.remove('rolling');
             playCoinChime();
             const bonusNote = reedBonus ? ' (+1 Reed)' : '';
-            state.statusText = result < MIN_START_CARDS
-              ? `Hai tirato ${result}: minimo garantito (${MIN_START_CARDS}), pescate ${drawn.length} carte${bonusNote}.`
-              : `Hai tirato ${result}: pescate ${drawn.length} carte movimento${bonusNote}. Attivale con 1–9, Click o E.`;
-            showFloat(result < MIN_START_CARDS ? `D20: ${result} → min. ${drawn.length} carte` : `D20: ${result} → ${drawn.length} carte`, 'legend');
+            if (isEmerg) {
+              state.statusText = `Emergenza 1D6: tirato ${result}, pescate ${drawn.length} carte${bonusNote}. Trova la reliquia e torna da Oz!`;
+              showFloat(`1D6: ${result} → ${drawn.length} carte`, 'legend');
+            } else {
+              state.statusText = result < MIN_START_CARDS
+                ? `Hai tirato ${result}: minimo garantito (${MIN_START_CARDS}), pescate ${drawn.length} carte${bonusNote}.`
+                : `Hai tirato ${result}: pescate ${drawn.length} carte movimento${bonusNote}. Attivale con 1–9, Click o E.`;
+              showFloat(result < MIN_START_CARDS ? `D20: ${result} → min. ${drawn.length} carte` : `D20: ${result} → ${drawn.length} carte`, 'legend');
+            }
             render();
           }
         }, 55);
@@ -8818,7 +8874,7 @@
         const accentColor = isLegend ? '#8c5d0b' : isMedium ? '#365270' : '#2a5d4a';
         const cardBgBottom = isLegend ? '#4a310a' : isMedium ? '#243548' : '#1d382e';
         const willComplete = isLegend && !state.foundLegendaryIds.includes(item.id) && (state.foundLegendaryIds.length + 1 >= LEGEND_GOAL);
-        const ctaText = willComplete ? 'Riponi & Vai al Negozio' : 'Riponi nella Bisaccia';
+        const ctaText = 'Riponi nella Bisaccia';
 
         const cardBackSvg = `
           <svg viewBox="0 0 260 390" width="88%" height="88%" aria-hidden="true">
@@ -8917,12 +8973,28 @@
             state.dimensionalPocket = fresh;
             registerLegendaryIfNew(fresh);
             showFloat('Riposto nella Tasca Dimensionale!', 'legend');
+            closeModal();
             if (state.foundLegendaryIds.length >= LEGEND_GOAL) {
-              closeModal();
-              enterShop(fresh.id);
+              openModal(`
+                <div class="modal-kicker legend">Tutti i Leggendari Recuperati (${LEGEND_GOAL}/${LEGEND_GOAL})</div>
+                <h2 class="modal-title">Spedizione Pronta al Rientro</h2>
+                <p class="modal-desc">Hai trovato tutti e ${LEGEND_GOAL} gli Oggetti Leggendari! Vuoi continuare a esplorare questa mappa o rientrare subito al negozio?</p>
+                <div class="modal-actions">
+                  <button type="button" class="btn-secondary" id="btnKeepExploring">Continua Esplorazione</button>
+                  <button type="button" class="btn-brass" id="btnGoShopNow">Vai al Negozio</button>
+                </div>
+              `, { legend: true });
+              document.getElementById('btnKeepExploring').addEventListener('click', () => {
+                closeModal();
+                render();
+                checkExpeditionEnd();
+              });
+              document.getElementById('btnGoShopNow').addEventListener('click', () => {
+                closeModal();
+                enterShop(fresh.id);
+              });
               return;
             }
-            closeModal();
             render();
             checkExpeditionEnd();
             return;
@@ -8977,12 +9049,30 @@
         orgSession = null;
         closeModal();
 
+        if (droppedCount > 0) {
+          showFloat(`${droppedCount} ${droppedCount === 1 ? 'oggetto lasciato' : 'oggetti lasciati'}`, '');
+        }
         if (completedAllNow) {
-          enterShop(lastLegendId);
+          render();
+          openModal(`
+            <div class="modal-kicker legend">Tutti i Leggendari Recuperati (${LEGEND_GOAL}/${LEGEND_GOAL})</div>
+            <h2 class="modal-title">Vuoi rientrare al Negozio?</h2>
+            <p class="modal-desc">Hai messo al sicuro tutti e ${LEGEND_GOAL} gli Oggetti Leggendari. Puoi chiudere ora la spedizione oppure continuare a esplorare le caselle <strong>X</strong> rimaste.</p>
+            <div class="modal-actions">
+              <button type="button" class="btn-secondary" id="btnKeepExploring">Continua Esplorazione</button>
+              <button type="button" class="btn-brass" id="btnGoShopNow">Vai al Negozio</button>
+            </div>
+          `, { legend: true });
+          document.getElementById('btnKeepExploring').addEventListener('click', () => {
+            closeModal();
+            render();
+            checkExpeditionEnd();
+          });
+          document.getElementById('btnGoShopNow').addEventListener('click', () => {
+            closeModal();
+            enterShop(lastLegendId);
+          });
         } else {
-          if (droppedCount > 0) {
-            showFloat(`${droppedCount} ${droppedCount === 1 ? 'oggetto lasciato' : 'oggetti lasciati'}`, '');
-          }
           render();
           checkExpeditionEnd();
         }
@@ -9062,7 +9152,7 @@
           <p class="modal-desc" style="margin-bottom:8px;">
             ${newItemMeta
               ? (allPlacedNow
-                ? `Ottimo! <strong>${newItemMeta.name}</strong> è sistemato — conferma per andare subito in negozio con tutti i Leggendari!`
+                ? `Ottimo! <strong>${newItemMeta.name}</strong> è sistemato — conferma per scegliere se continuare a esplorare o andare al negozio!`
                 : `Sposta o ruota gli oggetti sulla griglia per farci stare più reliquie possibili (premi R o click destro).`)
               : 'Clicca un pezzo sulla griglia per spostarlo o ruotarlo (premi R o click destro).'}
           </p>
@@ -9102,7 +9192,7 @@
             </div>
           </div>
           <div class="modal-actions">
-            <button type="button" class="btn-brass" id="btnOrgConfirm">${allPlacedNow ? 'Conferma & Vai al Negozio' : 'Conferma Bisaccia'}</button>
+            <button type="button" class="btn-brass" id="btnOrgConfirm">Conferma Bisaccia</button>
           </div>
         `, { wide: true, legend: Boolean(isNewLegend) });
 
@@ -9211,27 +9301,30 @@
         const allPoisExplored = countRemainingPois() === 0;
         const outOfSteps = state.hand.length === 0 && state.movesLeft === 0;
 
-        if (allPoisExplored && !outOfSteps) {
-          state.statusText = 'Mappa esplorata al completo! Anche con passi rimasti puoi cliccare "Vai al Negozio".';
+        // La spedizione esce AUTOMATICAMENTE al negozio SOLO quando tutte le X sono esplorate o finiscono tutti i passi
+        if (allPoisExplored) {
+          state.statusText = 'Tutte le X sono state esplorate! Ritorno automatico al negozio...';
           if (!state.mapClearedBannerShown) {
             state.mapClearedBannerShown = true;
             pulseStage('legend');
-            showFloat('Mappa completata! Vai al Negozio', 'legend');
+            showFloat('Tutte le X esplorate! Ritorno al negozio', 'legend');
           }
           render();
+          window.setTimeout(() => {
+            if (state.phase === 'EXPLORE_PLAY' && countRemainingPois() === 0 && !state.modalOpen && !state.teleportActive) {
+              enterShop();
+            }
+          }, 680);
           return;
         }
 
-        // Regola 11: la spedizione termina automaticamente quando finiscono carte e passi
         if (outOfSteps) {
           if (isStandingOnUnexploredPoi()) {
-            state.statusText = 'Passi finiti, ma sei sopra una X! Premi R per aprirla o vai al negozio.';
+            state.statusText = 'Passi finiti, ma sei sopra una X! Premi R o X per aprirla prima di rientrare.';
             render();
             return;
           }
-          state.statusText = allPoisExplored
-            ? 'Mappa ripulita e passi esauriti. Ritorno al negozio...'
-            : 'Carte movimento e passi esauriti. Ritorno al negozio...';
+          state.statusText = 'Carte movimento e passi esauriti. Ritorno automatico al negozio...';
           render();
           window.setTimeout(() => {
             if (state.phase === 'EXPLORE_PLAY' && state.hand.length === 0 && state.movesLeft === 0 && !state.modalOpen && !state.teleportActive) {
@@ -9402,8 +9495,8 @@
         }
 
         const isVolatile = quality === 'volatile';
-        const finalCoinGain = (quality === 'clean' || isVolatile) ? Math.max(2, bonusCoins + (isVolatile ? 7 : 3)) : 0;
-        const finalSoulGain = (quality === 'clean' || isVolatile) ? Math.max(1, bonusSouls + (isVolatile ? 3 : 1)) : 0;
+        const finalCoinGain = (quality === 'clean' || isVolatile) ? Math.max(isVolatile ? 10 : 2, bonusCoins + (isVolatile ? 10 : 3)) : 0;
+        const finalSoulGain = (quality === 'clean' || isVolatile) ? Math.max(1, bonusSouls + 1) : 0;
         const hasDraft = Boolean(sin || ls.sigilsUsed.length || ls.reagentsUsed.length);
 
         return {
@@ -9483,7 +9576,7 @@
         state.alchemyMessage = q === 'clean'
           ? `Anteprima pronta! Linea verde raggiunta (Pulita). Clicca "Applica" per confermare o modifica ancora.`
           : q === 'volatile'
-            ? `Anteprima pronta! Sovraccarico (Volatile: ricompensa più alta, +26 sospetto). Clicca "Applica" per confermare.`
+            ? `Anteprima pronta! Volatile (+10 m, +20% anime alla vendita, +26 sospetto). Clicca "Applica" per confermare.`
             : `Anteprima: ${sig.name} collegato (${sig.shift} peso). Nessuna Mana spesa finora.`;
         renderAlchemy();
         triggerLabWobble(false);
@@ -9519,7 +9612,7 @@
         state.alchemyMessage = q === 'clean'
           ? `Anteprima: ${recipe.name} aggiunto → Linea verde (Pulita)! Clicca "Applica" quando sei soddisfatto.`
           : q === 'volatile'
-            ? `Anteprima: ${recipe.name} aggiunto → Sovraccarico (Volatile)! Clicca "Applica" per confermare.`
+            ? `Anteprima: ${recipe.name} aggiunto → Volatile (+10 m, +20% anime)! Clicca "Applica" per confermare.`
             : `Anteprima: ${recipe.name} aggiunto (${recipe.balanceShift} peso). Nulla speso finora.`;
         renderAlchemy();
         triggerLabWobble(true);
@@ -9739,8 +9832,32 @@
         state.huntItemId = null;
         state.huntItemName = '';
 
+        const wasEmergency = Boolean(state.returnToShopAfterEmergency);
+        state.isEmergencyExpedition = false;
+        state.returnToShopAfterEmergency = false;
+
         const matchPref = preferredItemId
           || (huntedId && state.shopVault.some(it => it.id === huntedId) ? huntedId : undefined);
+
+        if (wasEmergency) {
+          state.shopRequest = generateCustomerRequest(matchPref);
+          state.shopSelectedUid = getDefaultShopSelectedUid(state.shopRequest);
+          const pMax = getPatienceMaxForCustomer();
+          state.customerPatienceMax = pMax;
+          state.customerPatience = pMax;
+          const hasTreatableEm = state.shopVault.some(it => !it.curseBoosted);
+          if (hasTreatableEm && transferred > 0) {
+            state.alchemyMessage = `${transferred} ${transferred === 1 ? 'oggetto recuperato' : 'oggetti recuperati'} dalla spedizione lampo! Maledicilo o torna subito al bancone.`;
+            openAlchemyPhase(true, null);
+            return;
+          }
+          state.phase = 'SHOP';
+          state.shopResolved = false;
+          state.shopMessage = `Rientrato dalla spedizione d’emergenza (1D6)! ${transferred > 0 ? `+${transferred} nel caveau. ` : ''}Un nuovo cliente attende Oz.`;
+          startShopTimer();
+          render();
+          return;
+        }
 
         const hasTreatable = state.shopVault.some(it => !it.curseBoosted);
         if (hasTreatable) {
@@ -9833,7 +9950,7 @@
 
         state.alchemyResultKind = 'ok';
         state.alchemyMessage = isVolatile
-          ? `Maledizione Volatile applicata! "${item.name}" pulsa di ${calc.sin.name} (+${coinGain} m, +${soulGain} anime, +26 Sospetto al bancone).`
+          ? `Maledizione Volatile applicata! "${item.name}" pulsa di ${calc.sin.name} (+${coinGain} m, +20% anime alla vendita, +26 Sospetto al bancone).`
           : `Maledizione Pulita applicata! "${item.name}" reca il sigillo di ${calc.sin.name} (+${coinGain} m, +${soulGain} anime, discreta al bancone).`;
         el.alchemySceneWrap.classList.add('flash-ok');
         pulseStage('legend');
@@ -9971,7 +10088,8 @@
           });
           const totalCoins = Math.max(1, baseCoins + cBonus);
           const rawSouls = Math.max(1, baseSouls + sBonus);
-          const totalSouls = sinMatched ? rawSouls * 3 : rawSouls;
+          const volatileSouls = isVolatile ? Math.ceil(rawSouls * 1.2) : rawSouls;
+          const totalSouls = sinMatched ? volatileSouls * 3 : volatileSouls;
           const totalSusp = Math.round(baseSusp + susDelta);
           const scaleTilt = (totalCoins - baseCoins) * 1.4 + (rawSouls - baseSouls) * 3.2 - (sinMatched ? 4 : 0);
           return { totalCoins, rawSouls, totalSouls, totalSusp, scaleTilt };
@@ -10482,10 +10600,11 @@
         const coinDue = getCoinTaxDue();
         const colDays = getDaysUntilCollector();
         const soulDue = getSoulTaxForDay(state.day + (colDays - 1));
+        const soulPct = soulDue > 0 ? Math.round((state.souls / soulDue) * 100) : 100;
         el.hudTaxWrap.classList.toggle('warn', coinDays === 1 || colDays === 1);
-        el.hudTaxWrap.innerHTML = `15% tra <strong>${coinDays}g</strong> (${coinDue}m) · Collettore <strong>${colDays}g</strong> (${soulDue}a)`;
+        el.hudTaxWrap.innerHTML = `15% tra <strong>${coinDays}g</strong> (${coinDue}m) · Collettore <strong>${colDays}g</strong> (Dom · ${soulDue}a)`;
         el.hudCoins.textContent = String(state.coins);
-        el.hudSouls.textContent = String(state.souls);
+        el.hudSouls.textContent = `${state.souls} (${soulPct}%)`;
         if (el.hudMana) el.hudMana.textContent = String(state.mana);
         if (el.hudPolice) el.hudPolice.textContent = `${state.policeHeat}/${POLICE_ARREST_LIMIT}`;
         if (el.hudPoliceWrap) el.hudPoliceWrap.classList.toggle('police-danger', state.policeHeat >= 75);
@@ -10731,22 +10850,25 @@
       }
 
       function renderExploreSide() {
+        const isEmerg = Boolean(state.isEmergencyExpedition);
         el.deckCount.textContent = String(state.movementDeck.length);
-        el.d20Face.textContent = state.lastRoll ? String(state.lastRoll) : 'D20';
+        el.d20Face.textContent = state.lastRoll ? String(state.lastRoll) : (isEmerg ? 'D6' : 'D20');
         el.movesLeft.textContent = String(state.movesLeft);
         el.exploreStatus.textContent = state.statusText;
 
         const isRollPhase = state.phase === 'EXPLORE_ROLL';
         el.btnD20.disabled = !isRollPhase;
+        el.btnRollAction.textContent = isEmerg ? 'Lancia 1D6' : 'Lancia D20';
         el.btnRollAction.classList.toggle('hidden', !isRollPhase);
         el.btnRollAction.disabled = !isRollPhase || state.d20Rolling;
 
         const allPoisExplored = countRemainingPois() === 0;
         const outOfSteps = state.hand.length === 0 && state.movesLeft === 0;
-        const canLeaveManually = state.phase === 'EXPLORE_PLAY' && !state.teleportActive && (outOfSteps || allPoisExplored);
+        const hasAllLegendaries = state.foundLegendaryIds.length >= LEGEND_GOAL;
+        const canLeaveManually = state.phase === 'EXPLORE_PLAY' && !state.teleportActive && (outOfSteps || allPoisExplored || hasAllLegendaries);
         el.btnEndToShop.classList.toggle('hidden', !canLeaveManually);
-        el.btnEndToShop.classList.toggle('btn-brass', allPoisExplored);
-        el.btnEndToShop.classList.toggle('btn-secondary', !allPoisExplored);
+        el.btnEndToShop.classList.toggle('btn-brass', allPoisExplored || hasAllLegendaries);
+        el.btnEndToShop.classList.toggle('btn-secondary', !(allPoisExplored || hasAllLegendaries));
 
         const showPoiPrompt = state.phase === 'EXPLORE_PLAY' && isStandingOnUnexploredPoi() && !state.teleportActive;
         el.poiPrompt.classList.toggle('hidden', !showPoiPrompt);
@@ -11179,6 +11301,13 @@
           ? `<button type="button" class="monocle-toggle ${state.monocleActive ? 'active' : ''}" id="btnMonocle">${state.monocleActive ? '◉ Monocolo On' : '◯ Monocolo'}</button>`
           : '';
 
+        const canQuickHunt = state.customersServedToday + 1 < maxCust;
+        const quickHuntLabel = canQuickHunt ? 'Emergenza (1D6)' : 'Cerca in Città';
+        const triggerHunt = () => {
+          if (canQuickHunt) openDistrictPickerModal(req.itemId, req.itemName, 'emergency');
+          else finishShopTurn(req.itemId, req.itemName);
+        };
+
         if (!state.shopResolved) {
           if (selectedItem && selectedOffer) {
             const sellLabel = selectedOffer.kind === 'exact'
@@ -11187,24 +11316,22 @@
             el.shopActions.innerHTML = `
               ${monocleBtnHtml}
               <button type="button" class="btn-brass" id="btnSell">${sellLabel}</button>
-              ${!req.hasMatch ? `<button type="button" class="btn-secondary" id="btnHuntItem">Cerca in Città</button>` : ''}
+              ${!req.hasMatch ? `<button type="button" class="btn-secondary" id="btnHuntItem" title="${canQuickHunt ? 'Spedizione rapida 1D6 che consuma 1 slot cliente' : 'Chiude la giornata e parte in spedizione'}">${quickHuntLabel}</button>` : ''}
               <button type="button" class="btn-secondary" id="btnRefuse">${req.hasMatch ? 'Rifiuta' : 'Prossimo Cliente'}</button>
             `;
             document.getElementById('btnSell').addEventListener('click', () => openContractModal(false, selectedItem.uid));
             const huntBtn = document.getElementById('btnHuntItem');
             if (huntBtn) {
-              huntBtn.addEventListener('click', () => finishShopTurn(req.itemId, req.itemName));
+              huntBtn.addEventListener('click', triggerHunt);
             }
             document.getElementById('btnRefuse').addEventListener('click', req.hasMatch ? refuseCustomer : nextShopCustomer);
           } else {
             el.shopActions.innerHTML = `
               ${monocleBtnHtml}
-              <button type="button" class="btn-brass" id="btnHuntItem">Cerca in Città</button>
+              <button type="button" class="btn-brass" id="btnHuntItem" title="${canQuickHunt ? 'Spedizione rapida 1D6 che consuma 1 slot cliente' : 'Chiude la giornata e parte in spedizione'}">${quickHuntLabel}</button>
               <button type="button" class="btn-secondary" id="btnRefuse">Prossimo Cliente</button>
             `;
-            document.getElementById('btnHuntItem').addEventListener('click', () => {
-              finishShopTurn(req.itemId, req.itemName);
-            });
+            document.getElementById('btnHuntItem').addEventListener('click', triggerHunt);
             document.getElementById('btnRefuse').addEventListener('click', nextShopCustomer);
           }
           const btnMono = document.getElementById('btnMonocle');
@@ -11771,6 +11898,14 @@
             if (replaceBtn) {
               e.preventDefault();
               replaceBtn.click();
+              return;
+            }
+          }
+          if (key === 'x') {
+            const revealBtn = document.getElementById('btnRevealContinue');
+            if (revealBtn) {
+              e.preventDefault();
+              revealBtn.click();
               return;
             }
           }
